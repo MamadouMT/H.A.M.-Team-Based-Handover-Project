@@ -129,7 +129,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Background Objects
     originalName: 
-    pivot: {x: 0.5, y: -0.071428575}
+    pivot: {x: 0.53061223, y: -0.071428575}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -137,7 +137,7 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 52
+      width: 49
       height: 56
     spriteID: 698d24993e89a2f42bd3bd2f3924bb55
     spriteBone: []
@@ -169,7 +169,7 @@ ScriptedImporter:
       cellRect:
         x: 6
         y: 4
-        width: 52
+        width: 49
         height: 56
       spriteId: 698d24993e89a2f42bd3bd2f3924bb55
     linkedCells: []
