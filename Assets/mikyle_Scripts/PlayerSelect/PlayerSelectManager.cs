@@ -11,6 +11,7 @@ public class PlayerSelectManager : MonoBehaviour
     [SerializeField] private bool[] activePlayers = new bool[4];
 
     public IReadOnlyList<bool> ActivePlayers => activePlayers;
+    public int StartingPlayerIndex { get; private set; } = 0;
 
     private void Awake()
     {
@@ -42,6 +43,25 @@ public class PlayerSelectManager : MonoBehaviour
         {
             activePlayers[playerIndex] = isActive;
         }
+    }
+
+    public void SetStartingPlayer(int playerIndex)
+    {
+        if (IsValidPlayerIndex(playerIndex))
+        {
+            StartingPlayerIndex = playerIndex;
+        }
+    }
+
+    public List<int> GetFourPlayerTurnOrder()
+    {
+        List<int> order = new List<int>(4);
+        for (int offset = 0; offset < 4; offset++)
+        {
+            order.Add((StartingPlayerIndex + offset) % 4);
+        }
+
+        return order;
     }
 
     public void LoadMinigame(string sceneName)

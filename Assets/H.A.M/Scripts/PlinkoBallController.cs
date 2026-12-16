@@ -1,7 +1,7 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections;
 
 public class PlinkoBallController : MonoBehaviour
 {
@@ -11,12 +11,22 @@ public class PlinkoBallController : MonoBehaviour
 
     public GameObject portalExit;
     public GameObject portal2Exit;
-    
+
+    [Header("Round Settings")]
+    [Tooltip("0 uses GameSessionManager's PlinkoDropsPerRound (default 1). Set > 0 to override in this scene.")]
+    [SerializeField] private int dropsPerRoundOverride = 0;
+    [Tooltip("If the ball falls below this Y without hitting a score zone, it respawns and finishes the drop.")]
+    [SerializeField] private float fallOutY = -6f;
+
     private Rigidbody2D rb;
     private Camera cam;
     private bool dropped = false;
+    private bool isRespawning = false;
+    private int dropsRemaining = 1;
 
     private Vector3 startingPosition;
+
+    public bool IsRespawning => isRespawning;
 
     void Start()
     {
@@ -26,11 +36,28 @@ public class PlinkoBallController : MonoBehaviour
         startingPosition = transform.position;
 
         rb.bodyType = RigidbodyType2D.Kinematic;
+
+        dropsRemaining = dropsPerRoundOverride > 0
+            ? dropsPerRoundOverride
+            : GameSessionManager.Instance.PlinkoDropsPerRound;
+
+        GameSessionManager.Instance.SetPlinkoDropsRemaining(dropsRemaining);
     }
 
     void Update()
     {
-        if (dropped) return;
+        if (GameSessionManager.Instance.CurrentPhase == GamePhase.Results || dropsRemaining <= 0)
+        {
+            return;
+        }
+
+        if (dropped && !isRespawning && transform.position.y < fallOutY)
+        {
+            Respawn();
+            return;
+        }
+
+        if (dropped || isRespawning || Mouse.current == null) return;
 
         Vector2 mousePosition = Mouse.current.position.ReadValue();
         Vector3 worldPosition = cam.ScreenToWorldPoint(mousePosition);
@@ -52,6 +79,9 @@ public class PlinkoBallController : MonoBehaviour
 
     public void Respawn()
     {
+        if (isRespawning) return;
+
+        isRespawning = true;
         StartCoroutine(RespawnAfterDelay());
     }
 
@@ -68,11 +98,20 @@ public class PlinkoBallController : MonoBehaviour
         transform.rotation = Quaternion.identity;
 
         dropped = false;
+        isRespawning = false;
+
+        dropsRemaining = Mathf.Max(0, dropsRemaining - 1);
+        GameSessionManager.Instance.SetPlinkoDropsRemaining(dropsRemaining);
+
+        if (dropsRemaining <= 0)
+        {
+            GameSessionManager.Instance.FinishPlinkoRound();
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.gameObject.CompareTag("Portal"))
+        if (other.gameObject.CompareTag("Portal"))
         {
             transform.position = portalExit.transform.position;
 

@@ -10,11 +10,32 @@ public class StartButton : MonoBehaviour
     {
         Debug.Log("Raising the curtains!");
 
-        animator.SetTrigger("CurtainUp");
+        if (animator != null)
+        {
+            animator.SetTrigger("CurtainUp");
+        }
 
         foreach (GameObject obj in objectsToHide)
         {
-            obj.SetActive(false);
+            if (obj != null)
+            {
+                obj.SetActive(false);
+            }
+        }
+
+        TimerToPlinko timer = FindFirstObjectByType<TimerToPlinko>();
+        if (timer == null)
+        {
+            GameObject timerObj = new GameObject("Time Limit");
+            timer = timerObj.AddComponent<TimerToPlinko>();
+        }
+
+        timer.StartRoundTimer();
+
+        TomatoShooter shooter = FindFirstObjectByType<TomatoShooter>();
+        if (shooter != null)
+        {
+            shooter.StartRound();
         }
     }
 }

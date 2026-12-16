@@ -8,10 +8,15 @@ public class PlinkoScoreZone : MonoBehaviour
     {
         if (other.CompareTag("Ball"))
         {
-            Debug.Log("You scored " + points + " points!");
-
             PlinkoBallController ball =
                 other.GetComponent<PlinkoBallController>();
+
+            if (ball != null && ball.IsRespawning)
+            {
+                return;
+            }
+
+            GameSessionManager.Instance.AddScoreForCurrentPlayer(points);
 
             if (ball != null)
             {

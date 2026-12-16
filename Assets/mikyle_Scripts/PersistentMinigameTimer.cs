@@ -55,4 +55,6 @@ public class PersistentMinigameTimer : MonoBehaviour
         RemainingTime = 0.0f;
         IsRunning = false;
     }
+
+
 }
