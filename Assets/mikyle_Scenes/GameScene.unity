@@ -906,6 +906,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba0e8f08cef36234d9577ca5b6ed3b93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSelectMenu
+  chooseStartingPlayerMode: 0
   activeIndicators:
   - {fileID: 1365339429}
   - {fileID: 1205869488}
