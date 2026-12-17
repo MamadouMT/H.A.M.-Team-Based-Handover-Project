@@ -3,26 +3,27 @@ using UnityEngine.SceneManagement;
 
 public class TimerToPlinko : MonoBehaviour
 {
+    [Header("Timer Settings")]
     public float timeLimit = 20f;
 
-    [Tooltip("Leave unchecked so the 20-second timer starts when the Start Game button is clicked.")]
-    [SerializeField] private bool startImmediatelyIfStartButtonExists = false;
+    [Tooltip("Automatically start the timer if a StartButton exists.")]
+    [SerializeField]
+    private bool startImmediatelyIfStartButtonExists = false;
 
     private float remainingTime;
-    private bool isRunning;
+    private bool isRunning = false;
 
     private void Start()
     {
-        if (isRunning)
-        {
-            return;
-        }
-
         remainingTime = timeLimit;
-        GameSessionManager.Instance.SetTomatoTimerDisplay(remainingTime);
 
-        bool hasStartButton = FindFirstObjectByType<StartButton>() != null;
-        if (!hasStartButton || startImmediatelyIfStartButtonExists)
+        UpdateTimerDisplay();
+
+        bool hasStartButton =
+            FindFirstObjectByType<StartButton>() != null;
+
+        if (!hasStartButton ||
+            startImmediatelyIfStartButtonExists)
         {
             StartRoundTimer();
         }
@@ -37,7 +38,8 @@ public class TimerToPlinko : MonoBehaviour
 
         remainingTime = timeLimit;
         isRunning = true;
-        GameSessionManager.Instance.SetTomatoTimerDisplay(remainingTime);
+
+        UpdateTimerDisplay();
     }
 
     private void Update()
@@ -48,19 +50,33 @@ public class TimerToPlinko : MonoBehaviour
         }
 
         remainingTime -= Time.deltaTime;
-        GameSessionManager.Instance.SetTomatoTimerDisplay(remainingTime);
+
+        remainingTime = Mathf.Max(remainingTime, 0f);
+
+        UpdateTimerDisplay();
 
         if (remainingTime <= 0f)
         {
-            remainingTime = 0f;
             isRunning = false;
+
             LoadPlinko();
+        }
+    }
+
+    private void UpdateTimerDisplay()
+    {
+        if (GameSessionManager.HasInstance)
+        {
+            GameSessionManager.Instance
+                .SetTomatoTimerDisplay(remainingTime);
         }
     }
 
     private void LoadPlinko()
     {
-        TomatoShooter shooter = FindFirstObjectByType<TomatoShooter>();
+        TomatoShooter shooter =
+            FindFirstObjectByType<TomatoShooter>();
+
         if (shooter != null)
         {
             shooter.StopRound();
@@ -68,7 +84,8 @@ public class TimerToPlinko : MonoBehaviour
 
         if (GameSessionManager.HasInstance)
         {
-            GameSessionManager.Instance.FinishTomatoThrowRound();
+            GameSessionManager.Instance
+                .FinishTomatoThrowRound();
         }
         else
         {
