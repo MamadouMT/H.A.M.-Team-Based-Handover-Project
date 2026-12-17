@@ -8,5 +8,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/New.Tomato Throw.unity
     guid: ff41faa7a649a2b4892e3cf143323310
+  - enabled: 1
+    path: Assets/H.A.M/Scenes/Plinko.unity
+    guid: 6e6ccca613cac5e41a6914fab906be90
+  - enabled: 1
+    path: Assets/Scenes/PlayerSelect.unity
+    guid: 64541b1c31b4ceb4cb29a7d5ab7e240f
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

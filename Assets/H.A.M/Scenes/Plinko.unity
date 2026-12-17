@@ -2201,6 +2201,8 @@ MonoBehaviour:
   respawnDelay: 3
   portalExit: {fileID: 1957239828}
   portal2Exit: {fileID: 620975361}
+  dropsPerRoundOverride: 0
+  fallOutY: -6
 --- !u!1001 &841917306
 PrefabInstance:
   m_ObjectHideFlags: 0

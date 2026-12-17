@@ -21,9 +21,13 @@ MonoBehaviour:
   m_OverrideGlobalSceneList: 1
   m_Scenes:
   - m_enabled: 1
-    m_path: Assets/H.A.M/Scenes/TomatoThrow.unity
-  - m_enabled: 1
     m_path: Assets/H.A.M/Scenes/Plinko.unity
+  - m_enabled: 0
+    m_path: Assets/mikyle_Scenes/PlayerSelect.unity
+  - m_enabled: 1
+    m_path: Assets/Scenes/New.Tomato Throw.unity
+  - m_enabled: 1
+    m_path: Assets/Scenes/PlayerSelect.unity
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
